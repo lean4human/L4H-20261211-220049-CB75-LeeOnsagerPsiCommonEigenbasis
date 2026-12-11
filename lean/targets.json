@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-220049-CB75-LeeOnsagerPsiCommonEigenbasis",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find an explicit basis of $V$ consisting of common eigenvectors of all the operators $\\psi_{k+1}$ for $k\\in\\mathbb N$.\n\nThe Lean target specifies one construction in an arbitrary coordinate basis $e_0,\\ldots,e_{n-1}$, where $n=\\dim_F V$. Write $T_k$ for the action of $\\psi_{k+1}$ in these coordinates and put $m=2n^2$. Compute $T_0,\\ldots,T_{m-1}$ by the defining recursion. For $0\\leq k<m$, let $S_k$ be the set of distinct roots of the characteristic polynomial of $T_k$ in $F$. For every tuple $\\boldsymbol{a}=(a_0,\\ldots,a_{m-1})$ with $a_k\\in S_k$, form\n$$\nq_{k,a_k}(X)=\\prod_{b\\in S_k\\setminus\\{a_k\\}}(X-b),\n\\qquad\nP_{\\boldsymbol{a}}=\\prod_{k=0}^{m-1}\\frac{q_{k,a_k}(T_k)}{q_{k,a_k}(a_k)}.\n$$\nThe matrix product is taken in increasing order of $k$, and an empty product is the identity. For each tuple retain $P_{\\boldsymbol{a}}e_j$ exactly when it lies outside the span of the earlier columns $P_{\\boldsymbol{a}}e_i$ with $0\\leq i<j$. Prove that the retained columns, indexed by tuple and column, are linearly independent, span $V$, and that every retained column is an eigenvector of $T_k$ for every $k\\geq 0$.",
+          "title": "An explicit common eigenbasis for Lee’s Onsager psi family",
+          "value": "Produce a common eigenbasis for the full family from the matrices of the two standard generators, using polynomial roots, spectral projections and rank tests."
+        },
+        "zh": {
+          "statement": "给出 $V$ 的一组显式基，使每个基向量都是所有算子 $\\psi_{k+1}$（$k\\in\\mathbb N$）的共同特征向量。\n\nLean 目标在任取的坐标基 $e_0,\\ldots,e_{n-1}$ 中指定一种构造，其中 $n=\\dim_F V$。记 $T_k$ 为 $\\psi_{k+1}$ 在这些坐标中的作用矩阵，取 $m=2n^2$。按定义递推求出 $T_0,\\ldots,T_{m-1}$。对 $0\\leq k<m$，记 $S_k$ 为 $T_k$ 的特征多项式在 $F$ 中的不同根组成的集合。对每个满足 $a_k\\in S_k$ 的元组 $\\boldsymbol{a}=(a_0,\\ldots,a_{m-1})$，令\n$$\nq_{k,a_k}(X)=\\prod_{b\\in S_k\\setminus\\{a_k\\}}(X-b),\n\\qquad\nP_{\\boldsymbol{a}}=\\prod_{k=0}^{m-1}\\frac{q_{k,a_k}(T_k)}{q_{k,a_k}(a_k)}.\n$$\n矩阵乘积按 $k$ 递增的顺序计算，空积取单位元。对每个元组，当且仅当列 $P_{\\boldsymbol{a}}e_j$ 不属于所有在前的列 $P_{\\boldsymbol{a}}e_i$（$0\\leq i<j$）所张成的空间时，保留该列。证明按元组和列编号索引的这些保留列线性无关且张成 $V$，并且每一列对每个 $k\\geq 0$ 都是 $T_k$ 的特征向量。",
+          "title": "Lee 的 Onsager psi 族的显式共同特征基",
+          "value": "从两个标准生成元的作用矩阵出发，通过多项式求根、谱投影和秩检验构造整族算子的共同特征基。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jae-Ho Lee"
+        ],
+        "locator": "Section Eleven, Problem Eleven Point Two, third part, page twenty-five.",
+        "path": "README.md",
+        "prior_credit": "Jae-Ho Lee posed the explicit basis question and recorded the defining recursion and commutativity. The Lean4Human proof of the preceding problem establishes diagonalizability of each operator.",
+        "revision": "5fa3d7bdd9cc8c4052a0f3c8cb110e07ffdfc348",
+        "sha256": "1f4e323c24e259c705c56fb6f99617da4d382c99c96ffb44983b166233057237"
+      },
+      "state": "preparing",
+      "target_digest": "d982938d1944d4a04827c21c488bb6ccc80e0222a4ff474a48fd9b5b30595f43"
+    }
+  }
 }
