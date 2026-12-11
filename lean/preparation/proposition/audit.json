@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is excluded by positive dimension. In dimension one the only coordinate submodules are the zero and full submodules.",
+      "clause": "module-domain",
+      "conclusion": "The frozen construction is required in an arbitrary coordinate basis on every module within the stated domain.",
+      "definitions": "Choosing a basis identifies the finite-dimensional module with the space of coordinate vectors. Stability under both generators is equivalent to stability under the Lie algebra they generate.",
+      "dependencies": "The module correspondence uses the two-generator presentation in Definition Three Point One and finite-dimensional coordinate transport.",
+      "hypotheses": "Sections Two, Nine and Eleven supply nonzero dimension, characteristic zero, algebraic closure and irreducibility. Decidable equality is available classically and supports finite root sets.",
+      "nonvacuity": "Zero generators on a one-dimensional space satisfy irreducibility and the algebra relations over a characteristic-zero algebraically closed field.",
+      "quantifiers": "The field, positive dimension and generator matrices are universally quantified. The invariant-subspace condition ranges over all coordinate submodules and all their vectors.",
+      "scope_and_credit": "Lee supplies the field and module conventions. The coordinate formulation gives the domain for the third part of Problem Eleven Point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Commuting matrices make both sides of both relations zero, which is allowed by the presentation.",
+      "clause": "dolan-grady",
+      "conclusion": "The identities ensure that the generator assignment acts through the defining presentation of the Onsager Lie algebra.",
+      "definitions": "The Lie bracket on endomorphisms is the ordered commutator, the first product minus the reversed product.",
+      "dependencies": "Definition Three Point One on page three gives both identities, and a Lie representation takes brackets to commutators.",
+      "hypotheses": "The first relation is nested with the first generator three times and the second swaps the generators. Both have coefficient four.",
+      "nonvacuity": "Scalar generator matrices on a one-dimensional module give an admissible commuting example.",
+      "quantifiers": "Each pair of generator matrices in the universal domain must satisfy both prescribed nested commutator identities.",
+      "scope_and_credit": "The identities belong to Lee’s cited Dolan–Grady presentation and specify the module input for the construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero produces the first psi element directly from the generator pair. Each later call uses the preceding pair from natural-number recursion.",
+      "clause": "psi-recursion",
+      "conclusion": "With zero-based indexing, the Lean operator at index k is the action of the paper’s untilded psi element with subscript k plus one.",
+      "definitions": "The psi value uses half of each current matrix and subtracts one quarter of the bracket of the current first matrix with the original second generator.",
+      "dependencies": "Lemma Three Point Two fixes the initial pair, and Lemma Three Point Three gives equations eleven through thirteen, including the displayed choice of bracket in the first formula.",
+      "hypotheses": "The update uses the bracket of psi with the original first generator and the bracket of the original second generator with psi. The coefficients are defined in characteristic zero.",
+      "nonvacuity": "Zero initial matrices give zero at every stage and still meet the diagonalizability hypothesis on the one-dimensional example.",
+      "quantifiers": "The initial state is the pair of generators. Each natural number determines the next psi value and the next pair.",
+      "scope_and_credit": "The recursion is Lee’s and selects the untilded family from the third part of Problem Eleven Point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The set defined by the eigen-equation includes the zero vector. Its inclusion leaves the spanned submodule the same.",
+      "clause": "pointwise-diagonalizability",
+      "conclusion": "The spanning equality is the antecedent of the construction statement. The output requires simultaneous eigenvectors of the entire family.",
+      "definitions": "The vectors satisfying the eigen-equation for some scalar form the union of eigenspaces, whose linear span expresses diagonalizability.",
+      "dependencies": "Section Two defines diagonalizability by eigenspace spanning, and Problem Eleven Point Two part three assumes it for this family.",
+      "hypotheses": "The premise applies to all members of the untilded psi family over the given field, including the first operator.",
+      "nonvacuity": "On the one-dimensional zero-action module the zero-eigenvalue eigenspace is the full space for every index.",
+      "quantifiers": "The premise quantifies over every natural index. Under each index the scalar witness is local to a vector in the union of eigenspaces.",
+      "scope_and_credit": "The fixed Trureturing declaration for Problem Eleven Point One provides this premise as auxiliary background. Lee provided the construction question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one the prefix contains two positions. Repeated roots of any characteristic polynomial appear only once at their own position.",
+      "clause": "finite-prefix-and-spectrum",
+      "conclusion": "The prefix and its root sets provide the finite tuple domain for the projection rule. The output eigenvector condition still ranges over the whole natural-indexed family.",
+      "definitions": "The spectrum is the set of distinct field roots of the characteristic polynomial. Converting the root multiset to a finite set removes multiplicity.",
+      "dependencies": "The recurrence state space consists of two square matrices. Its dimension gives the bound used for the later span argument via Cayley–Hamilton.",
+      "hypotheses": "The initial segment is generated by the same recursion on two matrices. Algebraic closure supplies all characteristic roots in the scalar field.",
+      "nonvacuity": "For the one-dimensional zero-action example every prefix spectrum is the singleton consisting of zero.",
+      "quantifiers": "For each positive matrix dimension the prefix size is twice the square of that dimension. Each prefix coordinate has its own root set.",
+      "scope_and_credit": "This prefix is part of the explicit construction supplied by the freeze in answer to Lee’s open question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the selected root is the sole root, its factor is the identity. A tuple can give the zero joint projector and then contributes no basis vector.",
+      "clause": "joint-projection",
+      "conclusion": "The resulting matrix is the joint spectral projector for the tuple of chosen roots, whose columns are candidates for the basis.",
+      "definitions": "The factor is the polynomial evaluated on the operator and scaled by the inverse of its value at the designated root. The ordered matrix product acts on the coordinate unit column.",
+      "dependencies": "Section Two gives the one-operator interpolation projector. Equation seven gives commutativity within the family, which supports multiplying the projectors.",
+      "hypotheses": "Root membership makes the normalization nonzero because it is a product of nonzero differences in the scalar field.",
+      "nonvacuity": "In the one-dimensional zero-action example all prefix factors are the identity, so the projector returns the coordinate column.",
+      "quantifiers": "For each root tuple, one factor is formed at each finite prefix index. Each factor multiplies linear polynomial terms indexed by the other distinct roots.",
+      "scope_and_credit": "The freeze combines the one-operator projectors for Lee’s family in a concrete construction for the third part of Problem Eleven Point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first column is tested against the zero span. Zero columns and duplicates of preceding columns always fail the test.",
+      "clause": "column-selection",
+      "conclusion": "The selected columns specify the family used in the final linear independence, spanning and eigenvector obligations.",
+      "definitions": "The selected subtype is indexed by the root tuple and the column number. Membership requires that the projected column is outside the span of all earlier projected columns.",
+      "dependencies": "The span-membership test is the rank test described in the manuscript. It takes its input columns from the ordered product of spectral factors.",
+      "hypotheses": "A tuple must choose a spectrum member at every prefix position before its columns can be selected.",
+      "nonvacuity": "For the sole tuple in the one-dimensional zero-action example, the first projected column is the nonzero coordinate column and is selected.",
+      "quantifiers": "For each admissible root tuple the test runs through coordinate columns in order, and each span uses earlier columns for the same tuple.",
+      "scope_and_credit": "The ordered column rule is the frozen choice for extracting explicit vectors from the joint eigenspaces of Lee’s family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eigenvector obligation covers index zero and every index beyond the finite prefix. Zero joint eigenspaces supply no selected vectors.",
+      "clause": "basis-and-all-indices",
+      "conclusion": "The retained columns must be linearly independent, span the coordinate module and be common eigenvectors of every untilded psi action.",
+      "definitions": "A basis consists of linearly independent spanning vectors. The scalar-multiple equation expresses an eigenvector because the selected columns are nonzero.",
+      "dependencies": "The intended argument uses joint eigenspace decomposition and column selection, together with the span of the prefix to cover the later operators.",
+      "hypotheses": "All final obligations are conditional on the field, module, defining identities and full-family diagonalizability hypotheses.",
+      "nonvacuity": "The one-dimensional zero-action example returns one basis vector and scalar zero works at every operator index.",
+      "quantifiers": "The conclusion is a conjunction. Its eigenvector condition quantifies over every selected index and every natural operator index, with a scalar for each pair.",
+      "scope_and_credit": "These are the output obligations for Lee’s independent explicit-basis question. The earlier verified result covers diagonalizability, and the later question asks for change-of-basis matrices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41fddee82676132099001759cf4e75fe526a3671531701315b4b5a225b442b6b",
+  "repository": "lean4human/L4H-20261211-220049-CB75-LeeOnsagerPsiCommonEigenbasis",
+  "reviewer_operation": "site-review-TQ-m4KMM2Qe5smp941yNdnZgNyfdIbUuQ0jU0XiXClE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source is the independently posed third part of Problem Eleven Point Two on page twenty-five of Jae-Ho Lee’s arXiv version one. It assumes pointwise diagonalizability of the untilded psi family and asks for an explicit common eigenbasis for that same family. Sections Two, Three, Nine and Eleven fix the scalar field, module domain, natural indexing, defining relations and recursion. The frozen manuscript identifies the finite projector and column construction as a particular answer to the explicit-basis demand. The clauses cover its inputs, the eigenvalue sets, normalized polynomial factors, column selection and all three output obligations, including the indices beyond the finite prefix. The result for the preceding problem supplies diagonalizability as background.",
+  "source_digest": "1f4e323c24e259c705c56fb6f99617da4d382c99c96ffb44983b166233057237",
+  "target_id": "proposition"
+}
