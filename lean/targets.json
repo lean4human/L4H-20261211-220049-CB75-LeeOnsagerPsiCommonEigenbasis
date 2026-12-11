@@ -24,6 +24,30 @@
           "value": "从两个标准生成元的作用矩阵出发，通过多项式求根、谱投影和秩检验构造整族算子的共同特征基。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-dimensional module is excluded by the source convention. Index zero uses the original generators. Repeated characteristic roots are counted once, an empty polynomial product is one, and the zero joint projector contributes no columns.",
+        "correspondence": {
+          "conclusion": "The prescribed finite rule returns indexed columns that are linearly independent and span the module. For each output column and every natural index there is a scalar for which the operator acts by scalar multiplication on that column.",
+          "correspondence": "Coordinates identify each generator action with a square matrix. The Lean target follows the manuscript by forming characteristic-root sets for the finite prefix, taking ordered products of normalized polynomial evaluations and keeping each column when it lies outside the span of the earlier columns for the same tuple.",
+          "definitions": "The presented Onsager Lie algebra acts through the two standard generators. Their matrices satisfy the Dolan–Grady identities for the commutator bracket. The zero-index pair is the given generator pair, and the three recursive formulas fix the untilded psi family.",
+          "hypotheses": "The field is algebraically closed of characteristic zero, and the module is nonzero, finite dimensional and irreducible. Every untilded psi operator has eigenspaces spanning the module. Testing subspaces invariant under both generators captures irreducibility.",
+          "reviewer": "site-review-TQ-m4KMM2Qe5smp941yNdnZgNyfdIbUuQ0jU0XiXClE",
+          "scope": "Lee posed this independent construction question for the untilded psi family. The concrete projection and column rule instantiates the requested explicit basis. The published proof of Problem Eleven Point One supplies pointwise diagonalizability as background. The other families and the change-of-basis question are separately posed.",
+          "source_statement": "Jae-Ho Lee, Some attractive bases for the Onsager Lie algebra, arXiv version one dated November 21, 2026, Section Eleven, Problem Eleven Point Two, part three, page twenty-five. Under diagonalizability of every member of the psi family, find an explicit basis of common eigenvectors for the full family."
+        },
+        "dependencies": "The source presentation is Definition Three Point One. Lemma Three Point Two gives commutativity, Lemma Three Point Three gives the recursion, and Section Two gives the eigenspace and single-operator projector formulas. The finite span of the psi actions and the joint projection and column properties are mathematical obligations for the frozen construction.",
+        "domains": "The field and nonzero finite dimension are arbitrary. Matrices act on the coordinate module indexed by the finite set of dimension size. Operator indices range over all natural numbers starting at zero, and each tuple ranges over the distinct roots at the finite prefix indices.",
+        "evidence": {
+          "audit_sha256": "50ec13bc70c55dcf10c3479008dae60fff21e77ee4a8661f085f197a241386bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41fddee82676132099001759cf4e75fe526a3671531701315b4b5a225b442b6b"
+        },
+        "nonvacuity": "In dimension one the zero generator pair satisfies both Dolan–Grady relations. The coordinate module is irreducible and every psi action is zero with full zero-eigenspace. The prescribed rule then retains the single coordinate column.",
+        "preparer": "site-publication-5fa3d7bdd9cc8c4052a0f3c8cb110e07ffdfc348",
+        "reviewer": "site-review-TQ-m4KMM2Qe5smp941yNdnZgNyfdIbUuQ0jU0XiXClE",
+        "source_sha256": "1f4e323c24e259c705c56fb6f99617da4d382c99c96ffb44983b166233057237",
+        "target_digest": "d982938d1944d4a04827c21c488bb6ccc80e0222a4ff474a48fd9b5b30595f43"
+      },
       "source": {
         "authors": [
           "Jae-Ho Lee"
@@ -34,7 +58,7 @@
         "revision": "5fa3d7bdd9cc8c4052a0f3c8cb110e07ffdfc348",
         "sha256": "1f4e323c24e259c705c56fb6f99617da4d382c99c96ffb44983b166233057237"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d982938d1944d4a04827c21c488bb6ccc80e0222a4ff474a48fd9b5b30595f43"
     }
   }

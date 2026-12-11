@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F$ be an algebraically closed field of characteristic zero and let $V$ be an arbitrary nonzero finite-dimensional irreducible module over the Onsager Lie algebra $\\mathcal O$ over $F$.",
+      "id": "module-domain",
+      "lean_fragment": "  ∀ (K : Type*) [Field K] [CharZero K] [IsAlgClosed K] [DecidableEq K]\n    (n : ℕ) (A B : Matrix (Fin n) (Fin n) K),\n    0 < n →\n    let bracket := fun (X Y : Matrix (Fin n) (Fin n) K) => X * Y - Y * X\n    bracket A (bracket A (bracket A B)) = (4 : K) • bracket A B →\n    bracket B (bracket B (bracket B A)) = (4 : K) • bracket B A →\n    (∀ W : Submodule K (Fin n → K),\n      (∀ v : Fin n → K, v ∈ W → A.mulVec v ∈ W ∧ B.mulVec v ∈ W) →\n        W = ⊥ ∨ W = ⊤) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The algebra has generators $A,B$ with the Dolan–Grady relations\n$$\n[A,[A,[A,B]]]=4[A,B],\\qquad [B,[B,[B,A]]]=4[B,A].\n$$\nUse the commutator bracket when these generators act on $V$.",
+      "id": "dolan-grady",
+      "lean_fragment": "    let bracket := fun (X Y : Matrix (Fin n) (Fin n) K) => X * Y - Y * X\n    bracket A (bracket A (bracket A B)) = (4 : K) • bracket A B →\n    bracket B (bracket B (bracket B A)) = (4 : K) • bracket B A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $A_0=A$ and $B_0=B$. For every $k\\in\\mathbb N=\\{0,1,2,\\ldots\\}$, the family in the question is defined by\n$$\n\\begin{aligned}\n\\psi_{k+1} &= \\tfrac12 A_k+\\tfrac12 B_k-\\tfrac14[A_k,B],\\\\\nA_{k+1} &= \\tfrac12[\\psi_{k+1},A]-\\psi_{k+1},\\\\\nB_{k+1} &= \\tfrac12[B,\\psi_{k+1}]-\\psi_{k+1}.\n\\end{aligned}\n$$",
+      "id": "psi-recursion",
+      "lean_fragment": "    let nextPsi := fun (X Y : Matrix (Fin n) (Fin n) K) =>\n      (2 : K)⁻¹ • X + (2 : K)⁻¹ • Y - (4 : K)⁻¹ • bracket X B\n    let family : ℕ → Matrix (Fin n) (Fin n) K × Matrix (Fin n) (Fin n) K :=\n      fun k => Nat.rec (A, B) (fun _ previous =>\n        let P := nextPsi previous.1 previous.2\n        ((2 : K)⁻¹ • bracket P A - P, (2 : K)⁻¹ • bracket B P - P)) k\n    let psi := fun k : ℕ => nextPsi (family k).1 (family k).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that for every $k\\in\\mathbb N$ the eigenspaces over $F$ of the action of $\\psi_{k+1}$ span $V$.",
+      "id": "pointwise-diagonalizability",
+      "lean_fragment": "    (∀ k : ℕ,\n      Submodule.span K {v : Fin n → K | ∃ a : K, (psi k).mulVec v = a • v} = ⊤) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target specifies one construction in an arbitrary coordinate basis $e_0,\\ldots,e_{n-1}$, where $n=\\dim_F V$. Write $T_k$ for the action of $\\psi_{k+1}$ in these coordinates and put $m=2n^2$. Compute $T_0,\\ldots,T_{m-1}$ by the defining recursion. For $0\\leq k<m$, let $S_k$ be the set of distinct roots of the characteristic polynomial of $T_k$ in $F$.",
+      "id": "finite-prefix-and-spectrum",
+      "lean_fragment": "    let bound := 2 * n ^ 2\n    let spectrum := fun k : Fin bound => (psi k.val).charpoly.roots.toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every tuple $\\boldsymbol{a}=(a_0,\\ldots,a_{m-1})$ with $a_k\\in S_k$, form\n$$\nq_{k,a_k}(X)=\\prod_{b\\in S_k\\setminus\\{a_k\\}}(X-b),\n\\qquad\nP_{\\boldsymbol{a}}=\\prod_{k=0}^{m-1}\\frac{q_{k,a_k}(T_k)}{q_{k,a_k}(a_k)}.\n$$\nThe matrix product is taken in increasing order of $k$, and an empty product is the identity.",
+      "id": "joint-projection",
+      "lean_fragment": "    let spectrum := fun k : Fin bound => (psi k.val).charpoly.roots.toFinset\n    let projectedColumn := fun (index : (Fin bound → K) × Fin n) =>\n      let factors : List (Matrix (Fin n) (Fin n) K) := List.ofFn fun k : Fin bound =>\n        let a := index.1 k\n        let polynomial := ((spectrum k).erase a).prod\n          (fun b : K => (Polynomial.X : Polynomial K) - Polynomial.C b)\n        (polynomial.eval a)⁻¹ • Polynomial.aeval (psi k.val) polynomial\n      factors.prod.mulVec (fun j : Fin n => if j = index.2 then 1 else 0)\n    let selected : Set ((Fin bound → K) × Fin n) :=\n      {index | (∀ k : Fin bound, index.1 k ∈ spectrum k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each tuple retain $P_{\\boldsymbol{a}}e_j$ exactly when it lies outside the span of the earlier columns $P_{\\boldsymbol{a}}e_i$ with $0\\leq i<j$.",
+      "id": "column-selection",
+      "lean_fragment": "    let selected : Set ((Fin bound → K) × Fin n) :=\n      {index | (∀ k : Fin bound, index.1 k ∈ spectrum k) ∧\n        projectedColumn index ∉ Submodule.span K\n          {v | ∃ j : Fin n, j < index.2 ∧ projectedColumn (index.1, j) = v}}\n    let vectors := fun index : ↥selected => projectedColumn index.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the retained columns, indexed by tuple and column, are linearly independent, span $V$, and that every retained column is an eigenvector of $T_k$ for every $k\\geq 0$.",
+      "id": "basis-and-all-indices",
+      "lean_fragment": "    let vectors := fun index : ↥selected => projectedColumn index.val\n    LinearIndependent K vectors ∧\n      Submodule.span K (Set.range vectors) = ⊤ ∧\n      ∀ (index : ↥selected) (k : ℕ), ∃ a : K, (psi k).mulVec (vectors index) = a • vectors index",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5fa3d7bdd9cc8c4052a0f3c8cb110e07ffdfc348",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies a finite construction in any coordinate basis. It takes the distinct characteristic roots of an initial segment, combines their spectral projections and selects independent columns. The output must span the module and consist of common eigenvectors for every operator in the family.",
+      "credit": "Jae-Ho Lee posed the explicit basis question in the third part of Problem Eleven Point Two and recorded the recursion and commutation relations. The Trureturing proof accepted for the preceding problem establishes the diagonalizability of each operator.",
+      "motivation": "The psi operators commute on each module in the question. When every operator is diagonalizable, Lee asks for an explicit common eigenbasis for the whole family. The two standard generators determine the operators through the recursion.",
+      "statement": "Find an explicit basis of $V$ consisting of common eigenvectors of all the operators $\\psi_{k+1}$ for $k\\in\\mathbb N$.\n\nThe Lean target specifies one construction in an arbitrary coordinate basis $e_0,\\ldots,e_{n-1}$, where $n=\\dim_F V$. Write $T_k$ for the action of $\\psi_{k+1}$ in these coordinates and put $m=2n^2$. Compute $T_0,\\ldots,T_{m-1}$ by the defining recursion. For $0\\leq k<m$, let $S_k$ be the set of distinct roots of the characteristic polynomial of $T_k$ in $F$. For every tuple $\\boldsymbol{a}=(a_0,\\ldots,a_{m-1})$ with $a_k\\in S_k$, form\n$$\nq_{k,a_k}(X)=\\prod_{b\\in S_k\\setminus\\{a_k\\}}(X-b),\n\\qquad\nP_{\\boldsymbol{a}}=\\prod_{k=0}^{m-1}\\frac{q_{k,a_k}(T_k)}{q_{k,a_k}(a_k)}.\n$$\nThe matrix product is taken in increasing order of $k$, and an empty product is the identity. For each tuple retain $P_{\\boldsymbol{a}}e_j$ exactly when it lies outside the span of the earlier columns $P_{\\boldsymbol{a}}e_i$ with $0\\leq i<j$. Prove that the retained columns, indexed by tuple and column, are linearly independent, span $V$, and that every retained column is an eigenvector of $T_k$ for every $k\\geq 0$.",
+      "title": "An explicit common eigenbasis for Lee’s Onsager psi family"
+    },
+    "zh": {
+      "contribution": "目标在任取的坐标基中指定有限构造。先求初始一段算子的不同特征根，再合成谱投影并筛选线性无关的列。输出须张成整个模，且每个输出向量都是整族算子的共同特征向量。",
+      "credit": "Jae-Ho Lee 在第十一点二题第三问提出显式基问题，并在论文中记录了递推和交换关系。Trureturing 在前一题获验收的证明给出每个算子的可对角化性。",
+      "motivation": "题中的 psi 算子在每个所论的模上两两交换。在每个算子均可对角化的前提下，Lee 要求显式构造整族算子的共同特征基。两个标准生成元决定该族算子的递推。",
+      "statement": "给出 $V$ 的一组显式基，使每个基向量都是所有算子 $\\psi_{k+1}$（$k\\in\\mathbb N$）的共同特征向量。\n\nLean 目标在任取的坐标基 $e_0,\\ldots,e_{n-1}$ 中指定一种构造，其中 $n=\\dim_F V$。记 $T_k$ 为 $\\psi_{k+1}$ 在这些坐标中的作用矩阵，取 $m=2n^2$。按定义递推求出 $T_0,\\ldots,T_{m-1}$。对 $0\\leq k<m$，记 $S_k$ 为 $T_k$ 的特征多项式在 $F$ 中的不同根组成的集合。对每个满足 $a_k\\in S_k$ 的元组 $\\boldsymbol{a}=(a_0,\\ldots,a_{m-1})$，令\n$$\nq_{k,a_k}(X)=\\prod_{b\\in S_k\\setminus\\{a_k\\}}(X-b),\n\\qquad\nP_{\\boldsymbol{a}}=\\prod_{k=0}^{m-1}\\frac{q_{k,a_k}(T_k)}{q_{k,a_k}(a_k)}.\n$$\n矩阵乘积按 $k$ 递增的顺序计算，空积取单位元。对每个元组，当且仅当列 $P_{\\boldsymbol{a}}e_j$ 不属于所有在前的列 $P_{\\boldsymbol{a}}e_i$（$0\\leq i<j$）所张成的空间时，保留该列。证明按元组和列编号索引的这些保留列线性无关且张成 $V$，并且每一列对每个 $k\\geq 0$ 都是 $T_k$ 的特征向量。",
+      "title": "Lee 的 Onsager psi 族的显式共同特征基"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220049-CB75-LeeOnsagerPsiCommonEigenbasis",
+  "review_scope": {
+    "boundary_cases": "The zero-dimensional module is excluded by the source convention. Index zero uses the original generators. Repeated characteristic roots are counted once, an empty polynomial product is one, and the zero joint projector contributes no columns.",
+    "correspondence": {
+      "conclusion": "The prescribed finite rule returns indexed columns that are linearly independent and span the module. For each output column and every natural index there is a scalar for which the operator acts by scalar multiplication on that column.",
+      "correspondence": "Coordinates identify each generator action with a square matrix. The Lean target follows the manuscript by forming characteristic-root sets for the finite prefix, taking ordered products of normalized polynomial evaluations and keeping each column when it lies outside the span of the earlier columns for the same tuple.",
+      "definitions": "The presented Onsager Lie algebra acts through the two standard generators. Their matrices satisfy the Dolan–Grady identities for the commutator bracket. The zero-index pair is the given generator pair, and the three recursive formulas fix the untilded psi family.",
+      "hypotheses": "The field is algebraically closed of characteristic zero, and the module is nonzero, finite dimensional and irreducible. Every untilded psi operator has eigenspaces spanning the module. Testing subspaces invariant under both generators captures irreducibility.",
+      "reviewer": "site-review-TQ-m4KMM2Qe5smp941yNdnZgNyfdIbUuQ0jU0XiXClE",
+      "scope": "Lee posed this independent construction question for the untilded psi family. The concrete projection and column rule instantiates the requested explicit basis. The published proof of Problem Eleven Point One supplies pointwise diagonalizability as background. The other families and the change-of-basis question are separately posed.",
+      "source_statement": "Jae-Ho Lee, Some attractive bases for the Onsager Lie algebra, arXiv version one dated November 21, 2026, Section Eleven, Problem Eleven Point Two, part three, page twenty-five. Under diagonalizability of every member of the psi family, find an explicit basis of common eigenvectors for the full family."
+    },
+    "dependencies": "The source presentation is Definition Three Point One. Lemma Three Point Two gives commutativity, Lemma Three Point Three gives the recursion, and Section Two gives the eigenspace and single-operator projector formulas. The finite span of the psi actions and the joint projection and column properties are mathematical obligations for the frozen construction.",
+    "domains": "The field and nonzero finite dimension are arbitrary. Matrices act on the coordinate module indexed by the finite set of dimension size. Operator indices range over all natural numbers starting at zero, and each tuple ranges over the distinct roots at the finite prefix indices.",
+    "nonvacuity": "In dimension one the zero generator pair satisfies both Dolan–Grady relations. The coordinate module is irreducible and every psi action is zero with full zero-eigenspace. The prescribed rule then retains the single coordinate column.",
+    "preparer": "site-publication-5fa3d7bdd9cc8c4052a0f3c8cb110e07ffdfc348",
+    "reviewer": "site-review-TQ-m4KMM2Qe5smp941yNdnZgNyfdIbUuQ0jU0XiXClE",
+    "source_sha256": "1f4e323c24e259c705c56fb6f99617da4d382c99c96ffb44983b166233057237",
+    "target_digest": "d982938d1944d4a04827c21c488bb6ccc80e0222a4ff474a48fd9b5b30595f43"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jae-Ho Lee"
+    ],
+    "locator": "Section Eleven, Problem Eleven Point Two, third part, page twenty-five.",
+    "path": "README.md",
+    "prior_credit": "Jae-Ho Lee posed the explicit basis question and recorded the defining recursion and commutativity. The Lean4Human proof of the preceding problem establishes diagonalizability of each operator.",
+    "revision": "5fa3d7bdd9cc8c4052a0f3c8cb110e07ffdfc348",
+    "sha256": "1f4e323c24e259c705c56fb6f99617da4d382c99c96ffb44983b166233057237"
+  },
+  "source_digest": "1f4e323c24e259c705c56fb6f99617da4d382c99c96ffb44983b166233057237",
+  "sources": {
+    "README.md": {
+      "sha256": "1f4e323c24e259c705c56fb6f99617da4d382c99c96ffb44983b166233057237"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type*) [Field K] [CharZero K] [IsAlgClosed K] [DecidableEq K]\n    (n : ℕ) (A B : Matrix (Fin n) (Fin n) K),\n    0 < n →\n    let bracket := fun (X Y : Matrix (Fin n) (Fin n) K) => X * Y - Y * X\n    bracket A (bracket A (bracket A B)) = (4 : K) • bracket A B →\n    bracket B (bracket B (bracket B A)) = (4 : K) • bracket B A →\n    (∀ W : Submodule K (Fin n → K),\n      (∀ v : Fin n → K, v ∈ W → A.mulVec v ∈ W ∧ B.mulVec v ∈ W) →\n        W = ⊥ ∨ W = ⊤) →\n    let nextPsi := fun (X Y : Matrix (Fin n) (Fin n) K) =>\n      (2 : K)⁻¹ • X + (2 : K)⁻¹ • Y - (4 : K)⁻¹ • bracket X B\n    let family : ℕ → Matrix (Fin n) (Fin n) K × Matrix (Fin n) (Fin n) K :=\n      fun k => Nat.rec (A, B) (fun _ previous =>\n        let P := nextPsi previous.1 previous.2\n        ((2 : K)⁻¹ • bracket P A - P, (2 : K)⁻¹ • bracket B P - P)) k\n    let psi := fun k : ℕ => nextPsi (family k).1 (family k).2\n    (∀ k : ℕ,\n      Submodule.span K {v : Fin n → K | ∃ a : K, (psi k).mulVec v = a • v} = ⊤) →\n    let bound := 2 * n ^ 2\n    let spectrum := fun k : Fin bound => (psi k.val).charpoly.roots.toFinset\n    let projectedColumn := fun (index : (Fin bound → K) × Fin n) =>\n      let factors : List (Matrix (Fin n) (Fin n) K) := List.ofFn fun k : Fin bound =>\n        let a := index.1 k\n        let polynomial := ((spectrum k).erase a).prod\n          (fun b : K => (Polynomial.X : Polynomial K) - Polynomial.C b)\n        (polynomial.eval a)⁻¹ • Polynomial.aeval (psi k.val) polynomial\n      factors.prod.mulVec (fun j : Fin n => if j = index.2 then 1 else 0)\n    let selected : Set ((Fin bound → K) × Fin n) :=\n      {index | (∀ k : Fin bound, index.1 k ∈ spectrum k) ∧\n        projectedColumn index ∉ Submodule.span K\n          {v | ∃ j : Fin n, j < index.2 ∧ projectedColumn (index.1, j) = v}}\n    let vectors := fun index : ↥selected => projectedColumn index.val\n    LinearIndependent K vectors ∧\n      Submodule.span K (Set.range vectors) = ⊤ ∧\n      ∀ (index : ↥selected) (k : ℕ), ∃ a : K, (psi k).mulVec (vectors index) = a • vectors index\n",
+    "state": "preparing",
+    "target_digest": "d982938d1944d4a04827c21c488bb6ccc80e0222a4ff474a48fd9b5b30595f43"
+  },
+  "target_id": "proposition"
+}
